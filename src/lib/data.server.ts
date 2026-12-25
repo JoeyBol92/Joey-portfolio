@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { client } from './contentfulClient';
-import type { PortfolioItem, Methode } from './types';
+import { client } from './contentfulClient.ts';
+import type { PortfolioItem, Methode } from './types.ts';
 
 export async function getPortfolioItems(): Promise<PortfolioItem[]> {
 	const result = await client.getEntries({

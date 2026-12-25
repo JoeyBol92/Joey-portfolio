@@ -1,11 +1,11 @@
 <script lang="ts">
 	import '../app.css';
-	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 	import { onNavigate } from '$app/navigation';
 	import type { Snippet } from 'svelte';
-	import bricolageFont from '$lib/fonts/BricolageGrotesque-VariableFont.woff2?url';
-	import dmSansFont from '$lib/fonts/DMSans-VariableFont.woff2?url';
+	import bricolageFont from '#lib/fonts/BricolageGrotesque-VariableFont.woff2?url';
+	import dmSansFont from '#lib/fonts/DMSans-VariableFont.woff2?url';
 
 	let { children }: { children?: Snippet } = $props();
 

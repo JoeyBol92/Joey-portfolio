@@ -1,4 +1,4 @@
-import { getPortfolioItems } from '$lib/data.remote';
+import { getPortfolioItems } from '#lib/data.server.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

@@ -1,22 +1,33 @@
 <script>
 	let submitted = $state(false);
 	let submitting = $state(false);
+	let failed = $state(false);
 
 	async function handleSubmit(e) {
 		e.preventDefault();
 		submitting = true;
+		failed = false;
 
 		const form = e.target;
 		const data = new FormData(form);
 
-		await fetch('/contact-form.html', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: new URLSearchParams(data).toString()
-		});
+		try {
+			const response = await fetch('/contact-form.html', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams(data).toString()
+			});
 
-		submitted = true;
-		submitting = false;
+			// fetch only throws on network errors, so a 404 or 500 has to be checked here
+			if (!response.ok) throw new Error(`Contact form returned ${response.status}`);
+
+			submitted = true;
+		} catch (error) {
+			console.error(error);
+			failed = true;
+		} finally {
+			submitting = false;
+		}
 	}
 </script>
 
@@ -118,6 +129,13 @@
 					></textarea>
 				</div>
 
+				{#if failed}
+					<p class="form-error" role="alert">
+						Je bericht is niet verstuurd. Probeer het opnieuw of mail me op
+						<a href="mailto:jlwbol92@gmail.com">jlwbol92@gmail.com</a>.
+					</p>
+				{/if}
+
 				<div>
 					<button type="submit" class="btn btn-primary" disabled={submitting}>
 						{submitting ? 'Versturen...' : 'Verstuur bericht →'}
@@ -174,5 +192,18 @@
 
 	.field-input:focus {
 		border-color: var(--color-accent);
+	}
+
+	.form-error {
+		margin: 0;
+		padding: 12px 16px;
+		border: 1.5px solid #c62828;
+		border-radius: var(--radius-btn);
+		font-size: 15px;
+		color: #c62828;
+	}
+
+	.form-error a {
+		text-decoration: underline;
 	}
 </style>

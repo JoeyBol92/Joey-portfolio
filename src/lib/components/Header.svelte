@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	let open = $state(false);
 	let scrolled = $state(false);
@@ -36,9 +36,9 @@
 			{#each links as l}
 				<a
 					href={l.href}
-					style="font-size: 14px; font-weight: 400; color: {$page.url.pathname.startsWith(l.href)
+					style="font-size: 14px; font-weight: 400; color: {page.url.pathname.startsWith(l.href)
 						? 'var(--color-accent)'
-						: 'var(--color-fg-muted)'}; border-bottom: 2px solid {$page.url.pathname.startsWith(
+						: 'var(--color-fg-muted)'}; border-bottom: 2px solid {page.url.pathname.startsWith(
 						l.href
 					)
 						? 'var(--color-accent)'
